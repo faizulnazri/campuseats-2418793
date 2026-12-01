@@ -4,7 +4,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 export function CartProvider({ children }) {
     // Store cart items and orders in browser localStorage.
     const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-    const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
     // Add an item to the cart or increase its quantity if it already exists.
     function addToCart(item) {
@@ -42,23 +41,9 @@ export function CartProvider({ children }) {
         setCart((prev) => prev.filter((line) => line.item.id !== itemId))
     }
 
-    // Create an order using the current cart items.
-    function placeOrder(details) {
-        const order = {
-            id: `ord-${Date.now()}`,
-            createdAt: new Date().toISOString(),
-            ...details,
-            lines: cart,
-            total: cart.reduce(
-                (sum, line) => sum + line.item.price * line.qty,
-                0,
-            ),
-        }
-
-        setOrders((prev) => [order, ...prev])
+    // Clear all items from the cart.
+    function clearCart() {
         setCart([])
-
-        return order
     }
 
     // Calculate the total number of items and cart price.
@@ -71,13 +56,12 @@ export function CartProvider({ children }) {
     // Share cart data and functions with other components.
     const value = {
         cart,
-        orders,
         count,
         total,
         addToCart,
         changeQty,
         removeFromCart,
-        placeOrder,
+        clearCart,
     }
 
     return (

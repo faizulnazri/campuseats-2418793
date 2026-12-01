@@ -1,6 +1,15 @@
 import { useState } from 'react'
 
-const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
+const MAHALLAHS = [
+    'Ali',
+    'Aminah',
+    'Faruq',
+    'Asiah',
+    'Bilal',
+    'Hafsa',
+    'Uthman',
+    'Zubair',
+]
 
 // A plain function: values in, errors object out. Empty object = valid.
 function validate(values) {
@@ -26,10 +35,15 @@ function validate(values) {
     return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {
-    const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+    const [values, setValues] = useState({
+        name: defaultName,
+        mahallah: '',
+        pickupTime: '',
+    })
+
     const [errors, setErrors] = useState({})
-    
+
     // One handler for every input: the input's name matches a key in values.
     function handleChange(event) {
         const { name, value } = event.target
@@ -37,10 +51,12 @@ function CheckoutForm({ onPlaceOrder }) {
     }
 
     function handleSubmit(event) {
-        event.preventDefault() // stop the page reloading
+        event.preventDefault() // Stop the page reloading.
+
         const found = validate(values)
         setErrors(found)
-        // TODO: if found has no keys, call onPlaceOrder(values)
+
+        // Call onPlaceOrder only when there are no validation errors.
         if (Object.keys(found).length === 0) {
             onPlaceOrder(values)
         }
@@ -49,15 +65,31 @@ function CheckoutForm({ onPlaceOrder }) {
     return (
         <form className="card form" onSubmit={handleSubmit} noValidate>
             <h3>Checkout</h3>
-            
+
             <label htmlFor="name">Name</label>
-            <input id="name" name="name" value={values.name} onChange={handleChange} />
-            {errors.name && <p className="field-error">{errors.name}</p>}
-            
+            <input
+                id="name"
+                name="name"
+                value={values.name}
+                onChange={handleChange}
+            />
+            {errors.name && (
+                <p className="field-error">{errors.name}</p>
+            )}
+
             <label htmlFor="mahallah">Mahallah</label>
-            <select id="mahallah" name="mahallah" value={values.mahallah} onChange={handleChange}>
+            <select
+                id="mahallah"
+                name="mahallah"
+                value={values.mahallah}
+                onChange={handleChange}
+            >
                 <option value="">Select…</option>
-                {MAHALLAHS.map((m) => <option key={m} value={m}>{m}</option>)}
+                {MAHALLAHS.map((m) => (
+                    <option key={m} value={m}>
+                        {m}
+                    </option>
+                ))}
             </select>
             {errors.mahallah && (
                 <p className="field-error">{errors.mahallah}</p>
@@ -74,8 +106,10 @@ function CheckoutForm({ onPlaceOrder }) {
             {errors.pickupTime && (
                 <p className="field-error">{errors.pickupTime}</p>
             )}
-            
-            <button type="submit" className="btn">Place order</button>
+
+            <button type="submit" className="btn">
+                Place order
+            </button>
         </form>
     )
 }
