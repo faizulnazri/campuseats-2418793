@@ -31,7 +31,9 @@ function OrdersPage() {
             <h2 className="section-title">My orders</h2>
 
             <ul className="order-list">
-                {orders.map((order) => (
+                {orders
+                    .filter((order) => order.status !== 'Cancelled')
+                    .map((order) => (
                     <li key={order.id} className="card">
                         <p className="cart-name">
                             {order.vendorName} · pickup {order.pickupTime}

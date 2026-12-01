@@ -84,7 +84,9 @@ export function changePickupTime(orderId, pickupTime) {
     return updateDoc(doc(db, 'orders', orderId), { pickupTime })
 }
 
-// Delete: remove the whole document.
+// Mark an order as cancelled in Firestore.
 export function cancelOrder(orderId) {
-    return deleteDoc(doc(db, 'orders', orderId))
+    return updateDoc(doc(db, 'orders', orderId), {
+        status: 'Cancelled',
+    })
 }

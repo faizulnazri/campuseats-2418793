@@ -39,3 +39,7 @@ onData(snapshot.exists() ? snapshot.data().items ?? [] : [])
 ## 4.3 Bugs encountered and fixes
 
 While updating `FavouritesPage.jsx`, the page crashed with the error `Cannot read properties of undefined (reading 'filter')`. The cause was that the code tried to access `vendor.menu`, but menu items were stored in separate Firestore subcollections rather than inside the vendor document. I fixed this by using `subscribeToMenu()` to retrieve the menu items from each vendor's subcollection. I then combined the menu items and filtered them using the favourite item IDs from Firestore. After the fix, the Favourites page loaded correctly and passed the refresh, real-time update and another-browser tests.
+
+## 5. Which is better for the shop, deleting an order or soft-cancelling it?
+
+Soft-cancelling is better for the shop because the order record remains in Firestore with its status changed to `Cancelled`. This allows the shop to keep a record of cancelled orders for future reference while hiding them from the student's Orders page.
